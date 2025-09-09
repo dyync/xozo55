@@ -1081,8 +1081,8 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
                 "image_compute_type": image_compute_type
             })
 
-            print(f'[image_generate] >> got response #22222 == 200 ... building json ... {response}')
-            logging.info(f'[image_generate] >> got response #22222 == 200 ... building json ... {response}')
+            print(f'[video_input_generate] >> got response #22222 == 200 ... building json ... {response}')
+            logging.info(f'[video_input_generate] >> got response #22222 == 200 ... building json ... {response}')
 
 
 
@@ -1137,23 +1137,29 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
                         "image_compute_type": image_compute_type
                     })
 
-                    print(f'[image_generate] >> got response #22222 == 200 ... building json ... {response}')
-                    logging.info(f'[image_generate] >> got response #22222 == 200 ... building json ... {response}')
+                    print(f'[video_input_generate] >> got response #22222 == 200 ... building json ... {response}')
+                    logging.info(f'[video_input_generate] >> got response #22222 == 200 ... building json ... {response}')
                     
                     res_json = response.json()
     
-                    print(f'[image_generate] >> #22222 got res_json ... {res_json}')
-                    logging.info(f'[image_generate] >> #22222 got res_json ... {res_json}')   
-                    print(f'[image_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
-                    logging.info(f'[image_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
+                    print(f'[video_input_generate] >> #22222 got res_json ... {res_json}')
+                    logging.info(f'[video_input_generate] >> #22222 got res_json ... {res_json}')   
+                    print(f'[video_input_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
+                    logging.info(f'[video_input_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
                     
                     if res_json["result_status"] == 200:
+                        print(f'[video_input_generate] == == 200')
+                        logging.info(f'[video_input_generate] == == 200')
                         return f'{res_json["result_data"]["output_path"]}',f'{res_json["result_data"]["output_path"]}'
                     else: 
+                        print(f'[video_input_generate] == == 333')
+                        logging.info(f'[video_input_generate] == == 333')
                         return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
                 else:
-                    print('[image_generate] ERROR IMAGE SERVER DOWN!?')
-                    logging.info('[image_generate] ERROR IMAGE SERVER DOWN!?')
+                    print(f'[video_input_generate] == == 444')
+                    logging.info(f'[video_input_generate] == == 444')
+                    print('[video_input_generate] ERROR IMAGE SERVER DOWN!?')
+                    logging.info('[video_input_generate] ERROR IMAGE SERVER DOWN!?')
                     return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
 
 
@@ -1175,6 +1181,8 @@ def video_generate(video_image,video_model,video_device,video_compute_type,video
     try:
         print(f'[video_generate] starting ...')
         logging.info(f'[video_generate] starting ...')
+        print(f'[video_generate] video_image: {video_image} ...')
+        logging.info(f'[video_generate] video_image: {video_image} ...')
         global BACKEND_URL
         vllm_stop_response = requests.post(BACKEND_URL, json={
             "method":"stop",
