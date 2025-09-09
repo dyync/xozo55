@@ -1066,7 +1066,7 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
 
 
         if video_input_toggle == 'prompt':
-            print(f"[video_generate] video_input_toggle == 'prompt'")
+            print(f"[video_input_generate] video_input_toggle == 'prompt'")
             # put all shits here from image_generate...
 
 
@@ -1148,30 +1148,30 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
                     logging.info(f'[image_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
                     
                     if res_json["result_status"] == 200:
-                        return f'{res_json["result_data"]["output_path"]}'
+                        return f'{res_json["result_data"]["output_path"]}',f'{res_json["result_data"]["output_path"]}'
                     else: 
-                        return f'{IMAGE_DEFAULT}'
+                        return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
                 else:
                     print('[image_generate] ERROR IMAGE SERVER DOWN!?')
                     logging.info('[image_generate] ERROR IMAGE SERVER DOWN!?')
-                    return f'{IMAGE_DEFAULT}'
+                    return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
 
 
 
 
         if video_input_toggle == 'upload':
             print(f"[video_generate] video_input_toggle == 'upload'")
-            return f'{video_input_upload}'
+            return f'{video_input_upload}',f'{video_input_upload}'
 
 
 
     except Exception as e:
-        return f'Error: {e}'
+        return f'Error: {e}',f'Error: {e}'
 
 
 
 
-def video_generate(video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps):  
+def video_generate(video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps):  
     try:
         print(f'[video_generate] starting ...')
         logging.info(f'[video_generate] starting ...')
@@ -1206,21 +1206,7 @@ def video_generate(video_prompt,video_image,video_model,video_device,video_compu
 
             if res_json["result_data"] == "ok":
                 print(f'[video_generate] >> status: "ok" ... starting to generate video .... ')
-                logging.info(f'[video_generate] >> status: "ok" ... starting to generate video .... ')
-    
-                # response = requests.post(VIDEO_URL, json={
-                #     "method": "generate_video",
-                #     "video_prompt": video_prompt,
-                #     "video_image": video_image,
-                #     "video_model": video_model,
-                #     "video_device": video_device,
-                #     "video_compute_type": video_compute_type,
-                #     "video_variant": video_variant,
-                #     "video_decode_chunk_size": video_decode_chunk_size,
-                #     "video_motion_bucket_id": video_motion_bucket_id,
-                #     "video_noise_aug_strength": video_noise_aug_strength,
-                #     "video_fps": video_fps
-                # })      
+                logging.info(f'[video_generate] >> status: "ok" ... starting to generate video .... ')     
 
                 response = requests.post(VIDEO_URL, json={
                     "method": "generate_video",
@@ -2371,6 +2357,7 @@ def create_app():
 
                         video_image = gr.Textbox(placeholder=f'dragon.png', value=f'dragon.png', label="Video promImaget", show_label=True, visible=True)
 
+                        video_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False)
 
                         video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")
 
@@ -2455,10 +2442,10 @@ def create_app():
         video_generate_btn.click(
             video_input_generate,
             [video_input_toggle,video_input_prompt,video_input_upload],
-            video_image
+            [video_image,video_output]
         ).then(
             video_generate,
-            [video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
+            [video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
             [video_path,video_output]
         ).then(
             lambda: gr.update(visible=True), 
